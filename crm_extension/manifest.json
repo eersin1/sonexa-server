@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Sonexa Medicasimple Extension - CLINICNAME",
+  "version": "1.0",
+  "description": "",
+  "action": {
+    "default_title": "Arama başlat",
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "scripting",
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://klinik.medicasimple.com/*",
+    "https://backend.medicasimple.com/*",
+    "SERVER_URL/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["dashboard.html"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://klinik.medicasimple.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
